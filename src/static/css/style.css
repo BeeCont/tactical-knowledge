@@ -1,0 +1,861 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ==============================
+   THEME VARIABLES
+================================ */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #111711;
+    --surface: #1a241b;
+    --surface-hover: #202d21;
+
+    --text: #d8ded4;
+    --muted: #9da99a;
+
+    --accent: #9bb486;
+    --line: #344333;
+    --code: #172019;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #f1f2eb;
+    --surface: #fafbf6;
+    --surface-hover: #e8ecdf;
+
+    --text: #252d23;
+    --muted: #667160;
+
+    --accent: #526d43;
+    --line: #d1d8c9;
+    --code: #e9ede3;
+}
+
+
+/* ==============================
+   RESET AND GLOBAL
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 82px;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+button {
+    font: inherit;
+}
+
+
+/* ==============================
+   HEADER
+================================ */
+
+.topbar {
+    min-height: 68px;
+    width: 100%;
+
+    position: sticky;
+    top: 0;
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 max(24px, calc((100vw - 1120px) / 2));
+
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    width: 35px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--accent);
+
+    color: var(--accent);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.brand-caption {
+    margin-left: 5px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .09em;
+}
+
+
+/* ==============================
+   HEADER NAVIGATION
+================================ */
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-nav a {
+    color: var(--muted);
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+
+    transition: color .2s ease;
+}
+
+.header-nav a:hover {
+    color: var(--accent);
+}
+
+.tool-btn {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--text);
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.tool-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* ==============================
+   MAIN LAYOUT
+================================ */
+
+.site-main {
+    width: 100%;
+    flex: 1;
+
+    min-width: 0;
+}
+
+.site-container {
+    width: 100%;
+    max-width: 1120px;
+
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+
+/* ==============================
+   WELCOME PAGE
+================================ */
+
+.welcome {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 95px 28px 80px;
+}
+
+.welcome-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 65px;
+}
+
+.welcome-mark {
+    width: 43px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--accent);
+
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.welcome-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.welcome-brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.welcome-brand-caption {
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .13em;
+}
+
+.welcome-hero {
+    max-width: 780px;
+    margin-bottom: 75px;
+}
+
+.welcome-kicker {
+    color: var(--accent);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+}
+
+.welcome-title {
+    margin: 18px 0 20px;
+
+    color: var(--text);
+
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+}
+
+.welcome-description {
+    max-width: 610px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   WELCOME NAVIGATION CARDS
+================================ */
+
+.navigation-heading {
+    margin-bottom: 18px;
+
+    color: var(--muted);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.navigation-card {
+    min-height: 170px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 25px;
+
+    border: 1px solid var(--line);
+
+    background: var(--surface);
+
+    color: var(--text);
+    text-decoration: none;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.navigation-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+
+    color: var(--text);
+
+    transform: translateY(-3px);
+}
+
+.navigation-card-label {
+    color: var(--muted);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+.navigation-card-title {
+    margin-top: 25px;
+
+    color: var(--accent);
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.navigation-card-description {
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* ==============================
+   DOCUMENTATION
+================================ */
+
+.document-layout {
+    max-width: 1120px;
+
+    margin: 0 auto;
+    padding: 0 28px 65px;
+}
+
+.document-hero {
+    margin: 45px 0 35px;
+}
+
+.document-kicker {
+    color: var(--accent);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.document-title {
+    margin: 14px 0;
+
+    color: var(--accent);
+
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.document-description {
+    max-width: 680px;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* ==============================
+   TABLE OF CONTENTS
+================================ */
+
+.page-nav {
+    margin: 0 0 45px;
+    padding: 0;
+}
+
+.page-nav-title {
+    margin-bottom: 14px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.page-nav-list {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.page-nav-list > li {
+    margin-bottom: 10px;
+}
+
+.page-nav-list > li > a {
+    color: var(--accent);
+
+    font-size: 15px;
+    font-weight: 750;
+
+    text-decoration: none;
+}
+
+.page-nav-list > li > a:hover {
+    text-decoration: underline;
+}
+
+.page-nav-sub {
+    margin: 6px 0 0;
+    padding: 0 0 0 14px;
+
+    list-style: none;
+
+    border-left: 2px solid var(--line);
+}
+
+.page-nav-sub li {
+    padding: 2px 0 2px 12px;
+}
+
+.page-nav-sub a {
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.page-nav-sub a:hover {
+    color: var(--accent);
+}
+
+
+/* ==============================
+   DOCUMENT CONTENT
+================================ */
+
+.content-section {
+    margin: 0 0 55px;
+}
+
+.content-title {
+    margin: 0 0 28px;
+
+    color: var(--accent);
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--accent);
+}
+
+h2 {
+    margin: 40px 0 14px;
+
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+}
+
+h3 {
+    margin: 28px 0 10px;
+
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+p {
+    max-width: 72ch;
+    margin: 0 0 14px;
+}
+
+strong {
+    color: var(--text);
+    font-weight: 750;
+}
+
+ul,
+ol {
+    margin: 8px 0 20px;
+    padding-left: 23px;
+}
+
+li {
+    margin: 5px 0;
+    padding-left: 2px;
+}
+
+
+/* ==============================
+   TABLES
+================================ */
+
+table {
+    width: 100%;
+
+    margin: 18px 0 28px;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+th,
+td {
+    padding: 9px 12px;
+
+    border-bottom: 1px solid var(--line);
+
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--surface-hover);
+    color: var(--text);
+    font-weight: 750;
+}
+
+td {
+    background: transparent;
+}
+
+
+/* ==============================
+   QUOTES AND CODE
+================================ */
+
+blockquote {
+    margin: 22px 0 28px;
+    padding: 14px 18px;
+
+    border-left: 3px solid var(--accent);
+
+    background: var(--surface);
+    color: var(--text);
+}
+
+pre {
+    overflow-x: auto;
+
+    margin: 0;
+    padding: 14px 16px;
+
+    border: 1px solid var(--line);
+
+    background: var(--code);
+    color: var(--text);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre;
+}
+
+code {
+    padding: 2px 4px;
+
+    background: var(--surface-hover);
+    color: var(--accent);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .88em;
+}
+
+pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+
+
+/* ==============================
+   FOOTER
+================================ */
+
+.site-footer {
+    width: 100%;
+    max-width: 1120px;
+
+    margin: 0 auto;
+    padding: 20px 28px 26px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .07em;
+}
+
+.footer-brand {
+    color: var(--text);
+    font-weight: 700;
+}
+
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .brand-caption {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .header-nav {
+        gap: 12px;
+    }
+
+    .header-nav a {
+        font-size: 9px;
+    }
+
+    .welcome {
+        padding: 55px 18px 50px;
+    }
+
+    .welcome-brand {
+        margin-bottom: 45px;
+    }
+
+    .welcome-title {
+        font-size: 38px;
+    }
+
+    .navigation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-layout {
+        padding: 0 18px 45px;
+    }
+
+    .document-title {
+        font-size: 30px;
+    }
+
+    .content-title {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+        margin-top: 32px;
+    }
+
+    .site-footer {
+        padding: 16px 18px;
+        flex-direction: column;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* ==============================
+   KNOWLEDGE PAGE ALIGNMENT
+================================ */
+
+.site-layout,
+.document-layout {
+    width: 100%;
+    max-width: 1120px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-bottom: 65px;
+}
+
+.site-main {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Prevent content from sticking to the left */
+.site-layout > *,
+.document-layout > * {
+    min-width: 0;
+}
+
+/* Better document readability */
+.site-layout .hero,
+.document-layout .document-hero {
+    max-width: 850px;
+}
+
+.site-layout .content-section,
+.document-layout .content-section {
+    max-width: 900px;
+}
+
+/* Tables should remain inside the document */
+.site-layout table,
+.document-layout table {
+    max-width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .site-layout,
+    .document-layout {
+        padding-left: 18px;
+        padding-right: 18px;
+        padding-bottom: 45px;
+    }
+}
+
+
+/* =========================================
+   KNOWLEDGE DOCUMENT — TK LAYOUT
+========================================= */
+
+.knowledge-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 48px 28px 80px;
+}
+
+.knowledge-document {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    min-width: 0;
+}
+
+/* Keep existing document formatting */
+.knowledge-document .hero,
+.knowledge-document .page-nav,
+.knowledge-document .content-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Prevent wide tables and code blocks from
+   expanding the whole page */
+.knowledge-document table {
+    width: 100%;
+    max-width: 100%;
+}
+
+.knowledge-document pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.knowledge-document img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .knowledge-page {
+        padding: 24px 16px 48px;
+    }
+}

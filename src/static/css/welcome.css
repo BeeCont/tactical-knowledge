@@ -1,0 +1,436 @@
+
+/* =====================================================
+   TACTICAL KNOWLEDGE
+   WELCOME PAGE
+===================================================== */
+
+
+/* 01. LOCAL DESIGN SYSTEM
+----------------------------------------------------- */
+
+.tk-welcome {
+    --tk-bg: #101510;
+    --tk-surface: #1d2a1e;
+    --tk-surface-hover: #263829;
+
+    --tk-border: #344334;
+    --tk-border-hover: #718b65;
+
+    --tk-text: #e6eadf;
+    --tk-muted: #a5aea0;
+    --tk-accent: #92ae80;
+    --tk-accent-light: #b5c9a6;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background: var(--tk-bg);
+    color: var(--tk-text);
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    box-sizing: border-box;
+}
+
+.tk-welcome *,
+.tk-welcome *::before,
+.tk-welcome *::after {
+    box-sizing: border-box;
+}
+
+.tk-welcome a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tk-welcome h1,
+.tk-welcome h2,
+.tk-welcome p {
+    margin-top: 0;
+}
+
+
+/* 02. MAIN CONTAINER
+----------------------------------------------------- */
+
+.tk-container {
+    width: min(100% - 48px, 1000px);
+    margin-inline: auto;
+    padding: 35px 0 25px;
+}
+
+
+/* 03. HEADER
+----------------------------------------------------- */
+
+.tk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--tk-border);
+}
+
+.tk-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.tk-brand-mark {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(111, 145, 98, 0.16);
+    border: 1px solid rgba(133, 164, 119, 0.35);
+    border-radius: 8px;
+
+    color: var(--tk-accent-light);
+
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.tk-brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tk-brand-name {
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+}
+
+.tk-brand-caption {
+    color: #82917d;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.tk-est {
+    color: #82917d;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+
+/* 04. HERO
+----------------------------------------------------- */
+
+.tk-hero {
+    max-width: 750px;
+    padding: 85px 0 70px;
+}
+
+.tk-eyebrow {
+    color: #91aa81;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.tk-hero h1 {
+    margin: 24px 0 20px;
+
+    color: var(--tk-text);
+
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 750;
+}
+
+.tk-hero h1 span {
+    display: block;
+    color: var(--tk-accent);
+}
+
+.tk-description {
+    max-width: 590px;
+
+    color: var(--tk-muted);
+
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.tk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 27px;
+}
+
+.tk-tags span {
+    padding: 7px 12px;
+
+    border: 1px solid var(--tk-border);
+    border-radius: 4px;
+
+    color: #9eaf93;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+
+/* 05. NAVIGATION
+----------------------------------------------------- */
+
+.tk-navigation {
+    margin-top: 10px;
+}
+
+.tk-navigation-heading {
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 13px;
+
+    color: var(--tk-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.tk-navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* 06. INTERACTIVE CARDS
+----------------------------------------------------- */
+
+.tk-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 205px;
+    padding: 25px;
+
+    background: rgba(111, 145, 98, 0.055);
+
+    border: 1px solid var(--tk-border);
+    border-radius: 7px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.tk-card:hover {
+    background: rgba(111, 145, 98, 0.12);
+
+    border-color: var(--tk-border-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tk-card:focus-visible {
+    outline: 2px solid var(--tk-accent-light);
+    outline-offset: 4px;
+}
+
+.tk-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tk-card-number {
+    color: var(--tk-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tk-card-arrow {
+    color: var(--tk-accent);
+    font-size: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.tk-card:hover .tk-card-arrow {
+    transform: translate(3px, -3px);
+}
+
+.tk-card h2 {
+    margin: 24px 0 9px;
+
+    color: var(--tk-text);
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.tk-card p {
+    max-width: 340px;
+    margin-bottom: 22px;
+
+    color: var(--tk-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.tk-card-action {
+    margin-top: auto;
+
+    color: #a2bb91;
+
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+}
+
+
+/* 07. FOOTER
+----------------------------------------------------- */
+
+.tk-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 45px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--tk-border);
+
+    color: #82917d;
+
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+
+/* 08. RESPONSIVE
+----------------------------------------------------- */
+
+@media (max-width: 650px) {
+
+    .tk-container {
+        width: min(100% - 36px, 1000px);
+        padding-top: 25px;
+    }
+
+    .tk-hero {
+        padding: 65px 0 50px;
+    }
+
+    .tk-hero h1 {
+        font-size: clamp(40px, 10vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .tk-navigation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tk-card {
+        min-height: 185px;
+    }
+
+    .tk-footer {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .tk-brand-caption {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .tk-est {
+        font-size: 9px;
+    }
+
+    .tk-hero h1 {
+        font-size: 38px;
+    }
+
+}
+
+
+/* 09. REDUCED MOTION
+----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tk-card,
+    .tk-card-arrow {
+        transition: none;
+    }
+
+    .tk-card:hover {
+        transform: none;
+    }
+
+}
+
+.tk-welcome {
+    color: #e6eadf;
+}
+
+.tk-welcome h1,
+.tk-welcome h2,
+.tk-welcome h3,
+.tk-welcome p,
+.tk-welcome span {
+    color: inherit;
+}
+/* Fullscreen page reset */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #101510;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.tk-welcome {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #101510;
+    box-sizing: border-box;
+}
+
+.tk-welcome *,
+.tk-welcome *::before,
+.tk-welcome *::after {
+    box-sizing: border-box;
+}

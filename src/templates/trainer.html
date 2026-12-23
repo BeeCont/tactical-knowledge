@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}TK — Training | Tactical Knowledge{% endblock %}
+
+{% block description %}
+Tactical Knowledge — interactive training tool.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/trainer.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="tk-trainer">
+    <div id="app"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script
+    src="{{ url_for('static', filename='js/trainer.js') }}"
+    defer>
+</script>
+{% endblock %}

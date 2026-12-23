@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Tactical Knowledge — Welcome{% endblock %}
+
+{% block description %}
+An independent knowledge platform for learning, practical skills and preparedness.
+{% endblock %}
+
+{% block footer_version %}
+LEARN · APPLY · DEVELOP
+{% endblock %}
+
+
+{% block content %}
+
+<section class="welcome">
+
+
+    <div class="welcome-hero">
+
+        <div class="welcome-kicker">
+            KNOWLEDGE / SKILLS / PREPAREDNESS
+        </div>
+
+        <h1 class="welcome-title">
+            Understand more.<br>
+            Be prepared.
+        </h1>
+
+        <p class="welcome-description">
+            Tactical Knowledge is an independent platform
+            for collecting, organizing and developing practical
+            knowledge, skills and preparedness.
+        </p>
+
+    </div>
+
+
+    <div class="navigation">
+
+        <div class="navigation-heading">
+            EXPLORE THE PLATFORM
+        </div>
+
+        <div class="navigation-grid">
+
+            <a
+                class="navigation-card"
+                href="{{ url_for('knowledges') }}"
+            >
+                <div class="navigation-card-label">
+                    01 / KNOWLEDGE
+                </div>
+
+                <div>
+                    <div class="navigation-card-title">
+                        Knowledge Base
+                    </div>
+
+                    <div class="navigation-card-description">
+                        Structured documentation, protocols
+                        and reference materials.
+                    </div>
+                </div>
+            </a>
+
+
+            <a
+                class="navigation-card"
+                href="{{ url_for('training') }}"
+            >
+                <div class="navigation-card-label">
+                    02 / TRAINING
+                </div>
+
+                <div>
+                    <div class="navigation-card-title">
+                        Training
+                    </div>
+
+                    <div class="navigation-card-description">
+                        Practical exercises and interactive
+                        knowledge training.
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

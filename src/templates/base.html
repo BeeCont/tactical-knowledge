@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="{% block description %}Tactical Knowledge — Independent Knowledge Platform.{% endblock %}">
+
+    <title>{% block title %}Tactical Knowledge{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+  <header class="topbar">
+
+    <a class="brand" href="{{ url_for('welcome') }}">
+        <span class="brand-mark">TK</span>
+
+        <span class="brand-name">
+            TACTICAL KNOWLEDGE
+        </span>
+
+        <span class="brand-caption">
+            INDEPENDENT KNOWLEDGE PLATFORM
+        </span>
+    </a>
+
+    <button
+        class="tool-btn"
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle theme"
+        title="Toggle theme"
+    >
+        ☼
+    </button>
+
+  </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <footer class="site-footer">
+        <span class="footer-brand">TK / TACTICAL KNOWLEDGE</span>
+        <span>{% block footer_version %}LEARN · APPLY · DEVELOP{% endblock %}</span>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
