@@ -1,1 +1,1 @@
-web: gunicorn src.main:app --bind 0.0.0.0:$PORT
+gunicorn src.main:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
